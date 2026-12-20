@@ -8,9 +8,10 @@ import type { UserConfig } from 'vite';
 const config: UserConfig = {
   plugins: [
     enhancedImages(),
+    mdsvex({ extensions: ['.svx', '.md'] }),
     sveltekit({
       adapter: adapter(),
-      preprocess: [vitePreprocess(), mdsvex({ extensions: ['.svx', '.md'] })],
+      preprocess: [vitePreprocess()],
       extensions: ['.svelte', '.svx', '.md'],
     }),
   ],

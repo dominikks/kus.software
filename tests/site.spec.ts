@@ -79,6 +79,13 @@ test('homepage, article discovery, sitemap, and legal navigation', async ({ page
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
 });
 
+test('Markdown code blocks render as code', async ({ page }) => {
+  await page.goto('/blog/web-components-angular-debugging-stuck-macrotasks-zonejs');
+  await expect(page.locator('article pre code').first()).toContainText(
+    'TestBed.configureTestingModule({',
+  );
+});
+
 for (const article of articles) {
   test(`article ${article.path}`, async ({ page }) => {
     await checkPage(page, article.path);
